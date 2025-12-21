@@ -39,13 +39,13 @@ const { favorites, toggleFavorite } = useFavorites()
         <UCard class="h-full relative">
           <template #header>
             <img
-              :src="movie.Poster"
+              :src="movie.poster"
               class="w-full h-64 object-cover rounded-t-lg"
             >
             <UButton
               class="absolute top-2 right-2"
               icon="i-heroicons-trash"
-              color="red"
+              color="error"
               variant="solid"
               size="sm"
               @click="toggleFavorite(movie)"
@@ -53,14 +53,14 @@ const { favorites, toggleFavorite } = useFavorites()
           </template>
 
           <h3 class="font-bold truncate">
-            {{ movie.Title }}
+            {{ movie.title }}
           </h3>
 
           <template #footer>
             <UButton
-              :to="`/movie/${movie.imdbID}`"
+              :to="`/movie/${movie.imdbid}`"
               block
-              color="gray"
+              color="neutral"
             >
               Ver Detalhes
             </UButton>

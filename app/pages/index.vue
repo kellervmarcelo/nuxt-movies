@@ -43,7 +43,6 @@ const clearFilters = () => {
           v-model="search"
           icon="i-heroicons-magnifying-glass-20-solid"
           placeholder="Nome do título..."
-          :ui="{ icon: { trailing: { pointer: '' } } }"
         >
           <template
             v-if="search !== ''"
@@ -101,7 +100,7 @@ const clearFilters = () => {
         <span
           v-if="selectedType"
           class="text-sm font-normal text-primary-500 ml-2"
-        >({{ typeOptions.find(t => t.value === selectedType)?.label }})</span>
+        >({{ typeOptions.find(t => t.id === selectedType)?.label }})</span>
       </h2>
     </div>
     <div
@@ -128,7 +127,7 @@ const clearFilters = () => {
               <UButton
                 class="absolute top-2 right-2 z-10"
                 :icon="isFavorite(movie.imdbID) ? 'i-heroicons-heart-solid' : 'i-heroicons-heart'"
-                :color="isFavorite(movie.imdbID) ? 'warning' : 'neutral'"
+                :color="isFavorite(movie.imdbID) ? 'error' : 'neutral'"
                 size="sm"
                 @click="toggleFavorite(movie)"
               />
@@ -163,9 +162,22 @@ const clearFilters = () => {
 
     <div
       v-if="!data?.length && status !== 'pending'"
-      class="text-center text-gray-500"
+      class="text-center py-12 bg-gray-50 dark:bg-gray-800 rounded-lg"
     >
-      Nenhum filme encontrado.
+      <UIcon
+        name="i-heroicons-film"
+        class="text-4xl text-gray-400 mb-2"
+      />
+      <p class="text-gray-500">
+        Nenhum título encontrado com esses filtros.
+      </p>
+      <UButton
+        label="Limpar Filtros"
+        color="primary"
+        variant="link"
+        class="mt-2"
+        @click="clearFilters"
+      />
     </div>
   </UContainer>
 </template>

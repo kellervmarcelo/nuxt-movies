@@ -4,7 +4,7 @@ const { params: { id } } = useRoute()
 const { data: movie, status } = await useFetch(`/api/movies/${id}`)
 const { isFavorite, toggleFavorite } = useFavorites()
 
-console.log(movie)
+console.log(movie.value)
 
 useHead({
   title: movie.value?.Title ? `${movie.value.Title} - Detalhes` : 'Carregando... '
@@ -44,7 +44,7 @@ useHead({
           <ClientOnly>
             <UButton
               :icon="isFavorite(id) ? 'i-heroicons-heart-solid' : 'i-heroicons-heart'"
-              :color="isFavorite(id) ? 'red' : 'gray'"
+              :color="isFavorite(id) ? 'error' : 'neutral'"
               variant="ghost"
               size="xl"
               @click="toggleFavorite(movie)"

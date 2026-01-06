@@ -29,7 +29,7 @@ export const useFavorites = () => {
       const { error } = await supabase
         .from('favorites')
         .delete()
-        .eq('imdbid', movie.imdbid)
+        .eq('imdbid', movie.imdbID)
 
       if (error) {
         // Se der erro, reverte a UI (opcional: mostrar toast de erro)
